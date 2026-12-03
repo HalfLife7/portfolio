@@ -1,0 +1,85 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import LinkList from './LinkList.astro';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+
+const { project } = Astro.props;
+const p = project.data;
+const { Content } = await render(project);
+---
+
+<details class="card">
+  <summary>
+    <span class="summary-text">
+      <span class="name">{p.name}</span>
+      <span class="pitch">{p.pitch}</span>
+      <span class="meta">{p.year} · {p.stack.join(' · ')}</span>
+    </span>
+    <svg class="chev" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m6 9 6 6 6-6" />
+    </svg>
+  </summary>
+  <div class="detail">
+    <div class="prose"><Content /></div>
+    <LinkList links={p.links} />
+  </div>
+</details>
+
+<style>
+  .card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+  summary {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 20px;
+    cursor: pointer;
+    list-style: none;
+    border-radius: var(--radius);
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  .summary-text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .name {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.1875rem;
+  }
+  .pitch {
+    font-size: 0.9375rem;
+    color: var(--text-2);
+  }
+  .meta {
+    font-size: 0.8125rem;
+    color: var(--text-3);
+  }
+  .chev {
+    flex: none;
+    margin-top: 4px;
+    color: var(--text-3);
+    transition: transform 150ms ease;
+  }
+  details[open] .chev {
+    transform: rotate(180deg);
+  }
+  .detail {
+    padding: 0 20px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-size: 0.9375rem;
+    color: var(--text-2);
+  }
+</style>

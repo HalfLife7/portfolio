@@ -1,0 +1,85 @@
+---
+import { site } from '../data/site';
+---
+
+<section id="about" class="section section--surface">
+  <div class="container about">
+    <div class="col">
+      <h2>About</h2>
+      <p>
+        [Two or three sentences in your own voice: where you are now, what you enjoy working on, and
+        what kind of role or project you’re looking for.]
+      </p>
+      <p>
+        <strong>Day to day:</strong>{' '}{site.dayToDay.join(', ')}.<br />
+        <strong>Also worked with:</strong>{' '}{site.alsoUsed.join(', ')}.
+      </p>
+    </div>
+    <div class="col">
+      <h3 class="eyebrow">Experience</h3>
+      <ol class="experience">
+        {
+          site.experience.map((item) => (
+            <li>
+              <span class="title">{item.title}</span>
+              <span class="when">{item.when}</span>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px 64px;
+  }
+  .col {
+    flex: 1 1 360px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    color: var(--text-2);
+  }
+  h2 {
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+    color: var(--text);
+  }
+  h3 {
+    font-family: var(--font-body);
+  }
+  strong {
+    color: var(--text);
+  }
+  .experience {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .experience li {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding-block: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .experience li:first-child {
+    padding-top: 0;
+  }
+  .experience li:last-child {
+    border-bottom: 0;
+  }
+  .title {
+    font-weight: 600;
+    color: var(--text);
+  }
+  .when {
+    font-size: 0.875rem;
+    color: var(--text-3);
+  }
+</style>

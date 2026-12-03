@@ -1,0 +1,62 @@
+---
+import { site } from '../data/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer id="contact" class="footer">
+  <div class="container inner">
+    <h2>Building something? I’d like to hear about it.</h2>
+    <ul class="contact">
+      <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+      <li><a href={site.github}>GitHub</a></li>
+      <li><a href={site.linkedin}>LinkedIn</a></li>
+    </ul>
+    <p class="legal">© {year} {site.name} · Built with Astro</p>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: var(--footer-bg);
+    color: var(--footer-text);
+  }
+  .inner {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding-top: 72px;
+    padding-bottom: 40px;
+  }
+  h2 {
+    font-size: clamp(1.75rem, 3.4vw, 2.5rem);
+    max-width: 20ch;
+  }
+  .contact {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 28px;
+    font-weight: 600;
+  }
+  .contact a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--footer-text);
+  }
+  .contact a:hover {
+    color: var(--footer-muted);
+  }
+  .contact a:focus-visible {
+    outline-color: var(--footer-text);
+  }
+  .legal {
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px solid #3f3f46;
+    font-size: 0.875rem;
+    color: var(--footer-muted);
+  }
+</style>
