@@ -13,8 +13,7 @@ export const site = {
   dayToDay: ['Ruby on Rails', 'PostgreSQL', 'JavaScript', 'Docker'],
   alsoUsed: ['React', 'Node.js', 'Vue.js', 'Redis', 'Python', 'C#', 'Java', 'MySQL'],
   experience: [
-    { title: '[ROLE] · [COMPANY]', when: '[YEAR] – present' },
-    { title: '[ROLE] · [COMPANY]', when: '[YEAR] – [YEAR]' },
+    { title: 'Software Developer · Vehikl', when: '2020 – present · Remote' },
   ],
   education: [
     {
