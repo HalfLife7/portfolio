@@ -54,5 +54,5 @@ To use a custom domain instead, set `site` in `astro.config.mjs` to it, remove `
 
 - `src/data/site.ts`: city, email, résumé link
 - `src/components/About.astro`: the About paragraph
-- `src/content/projects/openvisit.md`: the `hardest` line, pitch, year, stack and links
+- `src/content/projects/openvisit.md`: Live or Source links, if public
 - A screenshot (or two) for openvisit, the featured project

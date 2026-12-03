@@ -10,10 +10,17 @@ export const site = {
   linkedin: 'https://www.linkedin.com/in/nguyendavid3322/',
   description:
     'David Nguyen is a software developer who builds web apps end to end, lately with Ruby on Rails.',
-  dayToDay: ['Ruby on Rails', 'PostgreSQL', 'JavaScript', 'Docker'],
-  alsoUsed: ['React', 'Node.js', 'Vue.js', 'Redis', 'Python', 'C#', 'Java', 'MySQL'],
+  dayToDay: ['Ruby on Rails', 'MySQL', 'PostgreSQL', 'Elasticsearch', 'Hotwire', 'Docker'],
+  alsoUsed: ['PHP', 'Laravel', 'React', 'Node.js', 'Vue.js', 'Redis', 'AWS Bedrock', 'Python'],
   experience: [
-    { title: 'Software Developer · Vehikl', when: '2020 – present · Remote' },
+    {
+      title: 'Software Developer · Vehikl',
+      when: '2020 – present · Remote',
+      details: [
+        'Since 2022: backend product work on a purchase-order platform for manufacturers and their suppliers. Lately, its Elasticsearch search and a data-model re-architecture I’m leading.',
+        '2020 – 2022: React and Laravel features for client products, including utility-pole management software and a marketing platform that uses robots to send handwritten notes. Built through daily pair and mob programming.',
+      ],
+    },
   ],
   education: [
     {

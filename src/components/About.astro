@@ -23,6 +23,11 @@ import { site } from '../data/site';
             <li>
               <span class="title">{item.title}</span>
               <span class="when">{item.when}</span>
+              {item.details && (
+                <ul class="details">
+                  {item.details.map((line) => <li>{line}</li>)}
+                </ul>
+              )}
             </li>
           ))
         }
@@ -98,5 +103,19 @@ import { site } from '../data/site';
   .when {
     font-size: 0.875rem;
     color: var(--text-3);
+  }
+  .details {
+    margin-top: 10px;
+    padding-left: 1.1em;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 0.9375rem;
+    color: var(--text-2);
+  }
+  .experience .details li {
+    display: list-item;
+    padding: 0;
+    border: 0;
   }
 </style>
