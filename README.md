@@ -33,7 +33,7 @@ Then open http://localhost:4321/portfolio/.
 
 Add a Markdown file to `src/content/projects/`. Frontmatter holds the card fields (`name`, `pitch`, `year`, `stack`, `links`, `order`); the body is the longer description shown when a "More projects" card is opened.
 
-Set `featured: true` to show it in "Current work" instead, with `role`, `hardest` and a screenshot:
+Set `featured: true` to show it in "Current work" instead, with optional `role`, `built`, `hardest` and `next` lines and a screenshot:
 
 ```yaml
 screenshot: ../../assets/screenshots/vgm-list.png
@@ -52,7 +52,7 @@ To use a custom domain instead, set `site` in `astro.config.mjs` to it, remove `
 
 ## Still to fill in
 
-- `src/data/site.ts`: city, email, résumé link
+- `src/data/site.ts`: résumé link
 - `src/components/About.astro`: the About paragraph
 - `src/content/projects/openvisit.md`: Live or Source links, if public
 - A screenshot (or two) for openvisit, the featured project

@@ -10,6 +10,14 @@ interface Props {
 const { project } = Astro.props;
 const p = project.data;
 const headingId = `project-${project.id}`;
+const facts = (
+  [
+    ['My role', p.role],
+    ['Built so far', p.built],
+    ['Hardest part', p.hardest],
+    ['Next up', p.next],
+  ] satisfies [string, string | undefined][]
+).filter((fact): fact is [string, string] => Boolean(fact[1]));
 ---
 
 <article class="featured" aria-labelledby={headingId}>
@@ -32,20 +40,14 @@ const headingId = `project-${project.id}`;
     <h3 id={headingId}>{p.name}</h3>
     <p class="pitch">{p.pitch}</p>
     {
-      (p.role || p.hardest) && (
+      facts.length > 0 && (
         <dl>
-          {p.role && (
+          {facts.map(([label, value]) => (
             <>
-              <dt>My role</dt>
-              <dd>{p.role}</dd>
+              <dt>{label}</dt>
+              <dd>{value}</dd>
             </>
-          )}
-          {p.hardest && (
-            <>
-              <dt>Hardest part</dt>
-              <dd>{p.hardest}</dd>
-            </>
-          )}
+          ))}
         </dl>
       )
     }

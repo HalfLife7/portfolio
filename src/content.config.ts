@@ -20,7 +20,9 @@ const projects = defineCollection({
       // Featured projects get the large "Selected work" layout.
       featured: z.boolean().default(false),
       role: z.string().optional(),
+      built: z.string().optional(),
       hardest: z.string().optional(),
+      next: z.string().optional(),
       // Path relative to the Markdown file, e.g. ../../assets/screenshots/vgm-list.png
       screenshot: image().optional(),
       screenshotAlt: z.string().optional(),

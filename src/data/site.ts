@@ -2,16 +2,16 @@
 export const site = {
   name: 'David Nguyen',
   role: 'Software developer',
-  location: '[CITY]',
-  email: '[YOUR EMAIL]',
+  location: 'Hamilton, ON',
+  email: 'nguyendavid3322@gmail.com',
   // Put the PDF in public/ (e.g. public/resume.pdf) and set this to 'resume.pdf'.
   resume: '[RESUME URL]',
   github: 'https://github.com/HalfLife7',
-  linkedin: 'https://www.linkedin.com/in/nguyendavid3322/',
+  linkedin: 'https://www.linkedin.com/in/nguyendavid7/',
   description:
     'David Nguyen is a software developer who builds web apps end to end, lately with Ruby on Rails.',
-  dayToDay: ['Ruby on Rails', 'MySQL', 'PostgreSQL', 'Elasticsearch', 'Hotwire', 'Docker'],
-  alsoUsed: ['PHP', 'Laravel', 'React', 'Node.js', 'Vue.js', 'Redis', 'AWS Bedrock', 'Python'],
+  dayToDay: ['Ruby on Rails', 'MySQL', 'Elasticsearch', 'Hotwire', 'Docker'],
+  alsoUsed: ['PostgreSQL', 'PHP', 'Laravel', 'React', 'Node.js', 'Vue.js', 'Redis', 'AWS Bedrock', 'Python'],
   experience: [
     {
       title: 'Software Developer · Vehikl',
