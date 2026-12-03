@@ -15,6 +15,18 @@ export const site = {
   experience: [
     { title: '[ROLE] · [COMPANY]', when: '[YEAR] – present' },
     { title: '[ROLE] · [COMPANY]', when: '[YEAR] – [YEAR]' },
-    { title: 'Software Development diploma · [SCHOOL]', when: '[YEAR]' },
+  ],
+  education: [
+    {
+      title: 'Computer Systems Technology – Software Development',
+      where: 'Mohawk College',
+      when: '2016 – 2019',
+      note: 'Dean’s Honours List',
+    },
+    {
+      title: 'Honours Bachelor of Science – Life Sciences',
+      where: 'McMaster University',
+      when: '2013',
+    },
   ],
 };

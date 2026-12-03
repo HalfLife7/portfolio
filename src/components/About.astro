@@ -27,6 +27,20 @@ import { site } from '../data/site';
           ))
         }
       </ol>
+      <h3 class="eyebrow education-heading">Education</h3>
+      <ol class="experience">
+        {
+          site.education.map((item) => (
+            <li>
+              <span class="title">{item.title}</span>
+              <span class="when">
+                {item.where} · {item.when}
+                {item.note && ` · ${item.note}`}
+              </span>
+            </li>
+          ))
+        }
+      </ol>
     </div>
   </div>
 </section>
@@ -51,6 +65,9 @@ import { site } from '../data/site';
   }
   h3 {
     font-family: var(--font-body);
+  }
+  .education-heading {
+    margin-top: 16px;
   }
   strong {
     color: var(--text);
