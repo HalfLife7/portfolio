@@ -1,4 +1,4 @@
-// Site-wide details. Anything in [BRACKETS] is a placeholder to fill in.
+// Site-wide details: name, contact links, skills, experience and education.
 export const site = {
   name: 'David Nguyen',
   role: 'Software developer',

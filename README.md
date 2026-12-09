@@ -14,7 +14,7 @@ npm install
 npm run dev
 ```
 
-Then open http://localhost:4321/portfolio/.
+Then open http://localhost:4321/.
 
 `npm run build` type-checks and builds to `dist/`; `npm run preview` serves that build.
 
@@ -33,7 +33,7 @@ Then open http://localhost:4321/portfolio/.
 
 Add a Markdown file to `src/content/projects/`. Frontmatter holds the card fields (`name`, `pitch`, `year`, `stack`, `links`, `order`); the body is the longer description shown when a "More projects" card is opened.
 
-Set `featured: true` to show it in "Current work" instead, with optional `role`, `built`, `hardest` and `next` lines and a screenshot:
+Set `featured: true` to show it in "Current work" instead, with optional `role`, `built`, `hardest` and `next` lines. A featured project needs a screenshot, or a code `snippet` to show until it has one (see `openvisit.md`); the build fails without either. A screenshot is set like this:
 
 ```yaml
 screenshot: ../../assets/screenshots/vgm-list.png
@@ -44,11 +44,17 @@ Put screenshots in `src/assets/screenshots/`. Astro resizes them and serves mode
 
 ## Deploying
 
-Pushing to `master` runs `.github/workflows/deploy.yml`, which builds the site and publishes it to https://halflife7.github.io/portfolio/.
+Pushing to `master` runs `.github/workflows/deploy.yml`, which builds the site and publishes it to https://davidnguyen.work.
 
-One-time setup: in the repo's **Settings → Pages**, set **Source** to **GitHub Actions**.
+### One-time setup
 
-To use a custom domain instead, set `site` in `astro.config.mjs` to it, remove `base`, add the domain to `public/CNAME`, and set it in **Settings → Pages**.
+Do these **before** the Astro rebuild first lands on `master`. Until then, Pages builds straight from the branch, and it would publish the repo's raw files.
+
+1. In the repo's **Settings → Pages**, set **Source** to **GitHub Actions**.
+2. On the same page, set **Custom domain** to `davidnguyen.work` (this replaces `www.davenguyen.ca`). Tick **Enforce HTTPS** once GitHub has issued the certificate.
+3. At the DNS provider for `davidnguyen.work`, add `A` records for the apex pointing to `185.199.108.153`, `185.199.109.153`, `185.199.110.153` and `185.199.111.153`, and a `CNAME` record for `www` pointing to `halflife7.github.io`.
+
+The custom domain lives in Settings, not in a `CNAME` file, because Pages ignores that file when it deploys from Actions. If the domain changes, update it there and in `site` in `astro.config.mjs`.
 
 ## Still to fill in
 
