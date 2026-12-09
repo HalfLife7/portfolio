@@ -4,8 +4,8 @@ export const site = {
   role: 'Software developer',
   location: 'Hamilton, ON',
   email: 'nguyendavid3322@gmail.com',
-  // Put the PDF in public/ (e.g. public/resume.pdf) and set this to 'resume.pdf'.
-  resume: '[RESUME URL]',
+  // A file in public/. Re-export it from the "Resume (Portfolio)" Google Doc when the résumé changes.
+  resume: 'resume.pdf',
   github: 'https://github.com/HalfLife7',
   linkedin: 'https://www.linkedin.com/in/nguyendavid7/',
   description:

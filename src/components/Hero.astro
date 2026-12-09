@@ -11,7 +11,7 @@ import { site } from '../data/site';
   </p>
   <div class="button-row">
     <a class="btn btn--primary" href={`mailto:${site.email}`}>Email me</a>
-    <a class="btn" href={site.resume}>Résumé (PDF)</a>
+    <a class="btn" href={`${import.meta.env.BASE_URL.replace(/\/?$/, '/')}${site.resume}`}>Résumé (PDF)</a>
     <a class="btn" href={site.github}>GitHub</a>
     <a class="btn" href={site.linkedin}>LinkedIn</a>
   </div>

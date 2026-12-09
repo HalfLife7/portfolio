@@ -52,6 +52,5 @@ To use a custom domain instead, set `site` in `astro.config.mjs` to it, remove `
 
 ## Still to fill in
 
-- `src/data/site.ts`: résumé link
-- `src/content/projects/openvisit.md`: Live or Source links, if public
-- A screenshot (or two) for openvisit, the featured project
+- Re-export `public/resume.pdf` from the "Resume (Portfolio)" Google Doc whenever the résumé changes
+- A screenshot for openvisit once the app has styling (it shows a code snippet until then)

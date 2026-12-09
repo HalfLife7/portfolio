@@ -26,6 +26,15 @@ const projects = defineCollection({
       // Path relative to the Markdown file, e.g. ../../assets/screenshots/vgm-list.png
       screenshot: image().optional(),
       screenshotAlt: z.string().optional(),
+      // Shown in place of a screenshot when there isn't one.
+      snippet: z
+        .object({
+          code: z.string(),
+          lang: z.string().default('text'),
+          caption: z.string().optional(),
+          href: z.string().optional(),
+        })
+        .optional(),
     }),
 });
 
