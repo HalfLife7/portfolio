@@ -3,7 +3,8 @@ export const site = {
   name: 'David Nguyen',
   role: 'Software developer',
   location: 'Hamilton, ON',
-  email: 'nguyendavid3322@gmail.com',
+  // Forwards to Gmail through Porkbun email forwarding, so the real inbox stays off the public page.
+  email: 'hello@davidnguyen.work',
   // A file in public/. Re-export it from the "Resume (Portfolio)" Google Doc when the résumé changes.
   resume: 'resume.pdf',
   github: 'https://github.com/HalfLife7',
