@@ -18,7 +18,7 @@ export const site = {
       title: 'Software Developer · Vehikl',
       when: '2020 – present · Remote',
       details: [
-        'Since 2022: backend product work on a purchase-order platform for manufacturers and their suppliers. Lately, its Elasticsearch search and a data-model re-architecture I’m leading.',
+        'Since 2022: backend product work on a purchase-order platform for manufacturers and their suppliers. My current focus is two areas: search (built on Elasticsearch) and shipments, from customer-configurable shipping labels to a data-model re-architecture I’m leading.',
         '2020 – 2022: React and Laravel features for client products, including utility-pole management software and a marketing platform that uses robots to send handwritten notes. Built through daily pair and mob programming.',
       ],
     },
