@@ -1,0 +1,127 @@
+---
+import { site } from '../data/site';
+---
+
+<section id="about" class="section section--surface">
+  <div class="container about">
+    <div class="col">
+      <h2>About</h2>
+      <p>
+        Since 2020 I’ve worked at Vehikl, a consultancy where pair and mob programming are daily
+        practice, so I’m used to thinking out loud and building alongside others. I like to plan
+        before I build — spikes, phased tickets, tests written first.
+      </p>
+      <p>
+        Outside work I’m drawn to design in every form: architecture, urban planning and game
+        design, which is how side projects like a board-game engine and a video game music database
+        come about. I’m open to new backend roles.
+      </p>
+      <p>
+        <strong>Day to day:</strong>{' '}{site.dayToDay.join(', ')}.<br />
+        <strong>Also worked with:</strong>{' '}{site.alsoUsed.join(', ')}.
+      </p>
+    </div>
+    <div class="col">
+      <h3 class="eyebrow">Experience</h3>
+      <ol class="experience">
+        {
+          site.experience.map((item) => (
+            <li>
+              <span class="title">{item.title}</span>
+              <span class="when">{item.when}</span>
+              {item.details && (
+                <ul class="details">
+                  {item.details.map((line) => <li>{line}</li>)}
+                </ul>
+              )}
+            </li>
+          ))
+        }
+      </ol>
+      <h3 class="eyebrow education-heading">Education</h3>
+      <ol class="experience">
+        {
+          site.education.map((item) => (
+            <li>
+              <span class="title">{item.title}</span>
+              <span class="when">
+                {item.where} · {item.when}
+                {item.note && ` · ${item.note}`}
+              </span>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px 64px;
+  }
+  .col {
+    flex: 1 1 360px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    color: var(--text-2);
+  }
+  h2 {
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+    color: var(--text);
+  }
+  h3 {
+    font-family: var(--font-body);
+  }
+  .education-heading {
+    margin-top: 16px;
+  }
+  strong {
+    color: var(--text);
+  }
+  .experience {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .experience li {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding-block: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .experience li:first-child {
+    padding-top: 0;
+  }
+  .experience li:last-child {
+    border-bottom: 0;
+  }
+  .title {
+    font-weight: 600;
+    color: var(--text);
+  }
+  .when {
+    font-size: 0.875rem;
+    color: var(--text-3);
+  }
+  .details {
+    margin-top: 10px;
+    padding-left: 1.1em;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 0.9375rem;
+    color: var(--text-2);
+  }
+  .experience .details li {
+    display: list-item;
+    padding: 0;
+    border: 0;
+  }
+</style>

@@ -1,0 +1,62 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import FeaturedProject from '../components/FeaturedProject.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import About from '../components/About.astro';
+import Footer from '../components/Footer.astro';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const featured = projects.filter((p) => p.data.featured);
+const others = projects.filter((p) => !p.data.featured);
+---
+
+<Base>
+  <Header />
+  <main id="main">
+    <Hero />
+
+    <section id="work" class="section section--surface">
+      <div class="container">
+        <div class="section-head">
+          <h2>Current work</h2>
+          <p>What I’m building now.</p>
+        </div>
+        <div class="featured-list">
+          {featured.map((project) => <FeaturedProject project={project} />)}
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>More projects</h2>
+          <p>Side projects, school work and freelance jobs. Open one for details.</p>
+        </div>
+        <div class="card-grid">
+          {others.map((project) => <ProjectCard project={project} />)}
+        </div>
+      </div>
+    </section>
+
+    <About />
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .featured-list {
+    display: flex;
+    flex-direction: column;
+    gap: 72px;
+  }
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+    gap: 16px;
+    align-items: start;
+  }
+</style>
